@@ -3,93 +3,289 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f2ec">
+<meta name="theme-color" content="#f0f2f7">
 <title>Iqbal Uploader — IqbalDev</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--bg:#f4f2ec;--cd:#fff;--fg:#000;--mut:#333;--ln:#000;--ac:#ff4d28;--yl:#ffde00;--ok:#00c853;--er:#ff1e1e;--sh:6px 6px 0 #000;--sh-sm:3px 3px 0 #000;--bd:2.5px solid #000}
-*{box-sizing:border-box;margin:0;padding:0;border-radius:0!important;-webkit-tap-highlight-color:transparent;font-family:'Space Grotesk',sans-serif}
+:root{
+  --bg:#f0f2f7; --cd:#ffffff; --in:#ffffff; --fg:#111111; --mut:#3a3a3a;
+  --ln:#111111; --ac:#2f7bff; --ac2:#1b4fd6; --yl:#dfe6f5; --ok:#22b573;
+  --er:#e11d48;
+  --sh:5px 5px 0 #111111; --sh-sm:2px 2px 0 #111111; --bd:2.5px solid #111111;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.25,.8,.25,1);
+}
+:root.d{
+  --bg:#0c0f16; --cd:#151a24; --in:#11151e; --fg:#f4f4f4; --mut:#c2c2cc;
+  --ln:#f4f4f4; --ac:#4d9dff; --ac2:#2b6fe0; --yl:#202838; --ok:#25e07f;
+  --er:#ff5c7a;
+  --sh:5px 5px 0 #f4f4f4; --sh-sm:2px 2px 0 #f4f4f4; --bd:2.5px solid #f4f4f4;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;border-radius:0!important}
 html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(var(--ln) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--fg);
+  font:500 13.5px/1.55 "Space Grotesk",system-ui,-apple-system,sans-serif;
+  padding:0 16px 56px;
+  min-height:100vh;
+  overflow-x:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+main{max-width:640px;width:100%;margin:0 auto}
+a{color:inherit}
+p{color:var(--mut);word-break:break-word}
 [hidden]{display:none!important}
-body{min-height:100vh;padding:20px;display:flex;justify-content:center;align-items:flex-start;overflow-x:hidden;color:var(--fg);background:var(--bg) radial-gradient(var(--ln) 1px,transparent 1px) 0 0/24px 24px}
-button:focus-visible,a:focus-visible,.dz:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
-.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:square;stroke-linejoin:miter;overflow:visible}
+button:focus-visible,a:focus-visible,.dz:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+
+svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:square;stroke-linejoin:miter;flex:none;overflow:visible;transition:transform .45s var(--ease),stroke .25s var(--ease-soft)}
+@keyframes pl{50%{opacity:.2}}
 @keyframes iw{0%,100%{transform:none}20%{transform:translate(-2px,-3px) rotate(-8deg)}40%{transform:translate(1px,-4px) rotate(7deg)}60%{transform:translate(-1px,-2px) rotate(-4deg)}80%{transform:translate(0,-1px) rotate(2deg)}}
 @keyframes ib{0%,100%{transform:none}50%{transform:translateY(-4px)}}
-@keyframes blink{50%{opacity:.2}}
-@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes stripe{to{background-position:28px 0}}
 
-.box{max-width:600px;width:100%;margin-top:20px;padding:30px;background:var(--cd);border:var(--bd);box-shadow:var(--sh)}
+/* ===== VERIFIED sparkle ===== */
+@keyframes vf-glow{
+  0%,100%{filter:drop-shadow(0 0 1px rgba(47,123,255,.4))}
+  50%{filter:drop-shadow(0 0 6px rgba(47,123,255,.95))}
+}
+@keyframes vf-breathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+@keyframes vf-blink{
+  0%,100%{opacity:0}
+  10%,40%{opacity:1}
+  50%,90%{opacity:0}
+}
+.vf{
+  display:inline-block;width:.8em;height:.8em;margin-left:7px;vertical-align:-.1em;flex:none;
+  fill:#2f7bff;stroke:var(--ln);stroke-width:1.2;stroke-linejoin:miter;overflow:visible;
+  transform-origin:50% 50%;
+  animation:vf-glow 2.4s ease-in-out infinite, vf-breathe 3.2s ease-in-out infinite;
+}
+.vf-wrap{position:relative;display:inline-block;line-height:0}
+.vf-wrap .spark{
+  position:absolute;inset:-2px;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 6%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 88% 6%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 98% 50%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 75% 94%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 25% 94%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 2% 50%, #fff 0 1.2px, transparent 1.8px);
+  animation:vf-blink 2.2s linear infinite;
+  mix-blend-mode:screen;
+}
+.vf-wrap .spark.b{animation-delay:1.1s}
 
-/* header profil */
-.brand-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:16px;border-bottom:2px dashed var(--ln)}
-.brand-left{display:flex;align-items:center;gap:12px}
-.avatar{width:46px;height:46px;display:grid;place-items:center;overflow:hidden;background:var(--ac);color:#fff;border:var(--bd);box-shadow:var(--sh-sm);font:700 18px 'JetBrains Mono',monospace}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.brand-name{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:700;letter-spacing:-.5px;text-transform:uppercase}
-.vf{width:18px;height:18px;fill:#1d9bf0;stroke:var(--ln);stroke-width:1.2;stroke-linejoin:miter}
-.online-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:var(--ok);color:#000;border:2px solid var(--ln);box-shadow:var(--sh-sm);font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase}
-.online-badge .dot{width:8px;height:8px;background:#000;animation:blink 1.2s infinite}
+/* ===== TOP BAR ===== */
+.top{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 16px;background:var(--cd);border:var(--bd);box-shadow:var(--sh);
+  margin:16px 0 22px;
+}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.5px;margin-right:auto}
+.brand .dot{
+  width:13px;height:13px;background:var(--ac);border:2px solid var(--ln);box-shadow:var(--sh-sm);
+  transition:transform .5s var(--ease),background .3s var(--ease-soft);
+  display:inline-block;
+}
+.brand:hover .dot{transform:rotate(180deg) scale(1.2);background:var(--ac2)}
+.brand:hover .brand-text{letter-spacing:1.5px}
+.brand-text{display:inline-block;transition:letter-spacing .45s var(--ease)}
+.st{display:inline-flex;align-items:center;gap:6px;font:700 11.5px "JetBrains Mono",monospace;text-transform:uppercase;padding:4px 8px;border:2px solid var(--ln);background:var(--ok);color:#06230f}
+.st i{width:8px;height:8px;background:#06230f;animation:pl 1.5s infinite}
+.ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:34px;min-width:34px;padding:0 11px;
+  border:var(--bd);background:var(--cd);color:var(--fg);
+  font:700 12px "Space Grotesk",sans-serif;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;box-shadow:var(--sh-sm);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .25s var(--ease-soft),color .25s var(--ease-soft);
+  overflow:hidden;
+}
+.ghost svg.ico{transition:transform .55s var(--ease)}
+.ghost:hover{background:var(--ac);color:#fff}
+.ghost:hover svg.ico{transform:rotate(180deg)}
+.ghost:active{transform:translate(2px,2px);box-shadow:none}
+.ghost:active svg.ico{transform:rotate(360deg) scale(.85)}
 
-.header{margin-bottom:22px}
-h1{margin-bottom:8px;font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.1;text-transform:uppercase}
-.sub{display:inline-block;padding:4px 8px;background:var(--yl);border:2px solid var(--ln);box-shadow:var(--sh-sm);color:var(--mut);font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase}
+/* ===== PANEL ===== */
+.pn{
+  background:var(--cd);border:var(--bd);box-shadow:var(--sh);padding:22px;margin-bottom:20px;
+  transition:transform .14s linear,box-shadow .35s var(--ease),opacity .14s linear;
+  transform-origin:50% 100%;
+  transform:
+    rotateX(calc(var(--p,0) * 30deg))
+    translateY(calc(var(--p,0) * -8px))
+    scale(calc(1 - var(--p,0) * .04));
+  will-change:transform;
+}
+.pn.rv{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0ms)}
+.pn.rv.in{opacity:1;transform:none}
 
-/* tombol */
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 20px;background:var(--ac);color:#fff;border:var(--bd);box-shadow:var(--sh-sm);font:700 13px 'JetBrains Mono',monospace;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s}
-button:hover,.btn:hover{background:var(--fg);color:var(--bg);transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
-button:hover .ic,.btn:hover .ic{animation:iw .4s steps(5)}
-button:active,.btn:active{transform:translate(3px,3px);box-shadow:none}
+/* hero */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero-left{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar-box{
+  width:56px;height:56px;border:var(--bd);background:var(--ac);
+  box-shadow:var(--sh-sm);flex:none;position:relative;overflow:hidden;
+  transition:transform .45s var(--ease),box-shadow .35s var(--ease);
+}
+.avatar-box:hover{transform:scale(1.08) rotate(-3deg);box-shadow:4px 4px 0 var(--ln)}
+.avatar-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s var(--ease)}
+.avatar-box:hover img{transform:scale(1.12)}
+.hero h1{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;line-height:1.15;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.hero p{font:600 12px "JetBrains Mono",monospace;margin-top:4px}
+.tag-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+  border:2px solid var(--ln);background:var(--ac);color:#fff;
+  font:700 11.5px "JetBrains Mono",monospace;text-transform:uppercase;box-shadow:var(--sh-sm);
+  flex:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.tag-pill:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ln)}
+.tag-pill:hover svg.ico{transform:scale(1.25) rotate(-12deg)}
+
+/* ===== SEC ===== */
+.sec-line{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec{
+  font:700 12px "JetBrains Mono",monospace;background:var(--fg);color:var(--cd);
+  display:inline-block;padding:4px 10px;letter-spacing:.5px;
+  text-transform:uppercase;border:2px solid var(--ln);flex:none;
+}
+.sec-line .line{flex:1;height:2.5px;background:var(--ln)}
+
+/* ===== BUTTONS ===== */
+button,.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 18px;background:var(--cd);color:var(--fg);border:var(--bd);box-shadow:var(--sh-sm);
+  font:700 12.5px "Space Grotesk",sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .25s var(--ease-soft),color .25s var(--ease-soft);
+}
+button:hover,.btn:hover{background:var(--yl);color:var(--fg);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ln)}
+button:hover svg.ico,.btn:hover svg.ico{animation:iw .4s steps(5)}
+button:active,.btn:active{transform:translate(2px,2px);box-shadow:none;transition-duration:.08s}
 button:disabled{opacity:.5;pointer-events:none}
-.sm{padding:7px 10px;font-size:11.5px;background:var(--cd);color:var(--fg);box-shadow:2px 2px 0 #000}
-.sm:hover{background:var(--yl);color:#000}
+.sm{padding:7px 10px;font-size:11px;font-family:"JetBrains Mono",monospace}
 .sm.dg:hover{background:var(--er);color:#fff}
+.btn-main{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border:var(--bd);background:var(--ac);color:#fff;
+  font:700 13px "Space Grotesk",sans-serif;text-transform:uppercase;cursor:pointer;
+  box-shadow:var(--sh-sm);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease-soft),filter .25s var(--ease-soft);
+}
+.btn-main:hover{background:var(--ac2);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ln)}
+.btn-main:active{transform:translate(3px,3px);box-shadow:none;transition-duration:.08s}
 
-/* zona unggah */
-.dz{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--cd);border:var(--bd);border-style:dashed;box-shadow:var(--sh-sm);transition:background .15s,transform .1s,box-shadow .1s}
-.dz:hover,.dz.over{background:var(--yl);transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
-.dz .big{width:64px;height:64px;display:grid;place-items:center;background:var(--ac);color:#fff;border:var(--bd);box-shadow:var(--sh-sm);animation:ib 2.4s steps(4) infinite}
-.dz .big .ic{width:30px;height:30px}
-.dz:hover .big,.dz.over .big{animation:iw .4s steps(5) infinite}
-.dz b{font-size:17px;text-transform:uppercase}
-.dz span{font:600 12px 'JetBrains Mono',monospace;color:var(--mut)}
-.dz .btn{margin-top:4px}
+/* ===== DROP ZONE ===== */
+.dz{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:32px 16px;text-align:center;cursor:pointer;
+  background:var(--in);border:var(--bd);border-style:dashed;
+  box-shadow:var(--sh-sm);
+  transition:background .25s var(--ease-soft),transform .3s var(--ease),box-shadow .3s var(--ease),color .25s var(--ease-soft);
+}
+.dz:hover,.dz.over{background:var(--ac);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ln)}
+.dz:hover span,.dz.over span{color:#fff}
+.dz .big{
+  width:64px;height:64px;display:grid;place-items:center;
+  background:var(--ac);color:#fff;border:var(--bd);box-shadow:var(--sh-sm);
+  animation:ib 2.4s steps(4) infinite;
+  transition:transform .45s var(--ease),background .3s var(--ease-soft),color .3s var(--ease-soft);
+}
+.dz .big svg.ico{width:30px;height:30px}
+.dz:hover .big,.dz.over .big{background:#fff;color:var(--ac);animation:iw .4s steps(5) infinite}
+.dz b{font-size:16px;text-transform:uppercase;font-weight:700}
+.dz span{font:600 12px "JetBrains Mono",monospace;color:var(--mut);transition:color .25s var(--ease-soft)}
+.dz .btn-main{margin-top:4px}
 
-/* daftar */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:26px 0 12px}
-.lbl{padding:5px 10px;background:var(--fg);color:var(--bg);border:2px solid var(--ln);font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase}
-.tools{display:flex;gap:8px}
-.up{display:flex;gap:12px;margin-bottom:14px;padding:12px;background:var(--cd);border:var(--bd);box-shadow:var(--sh-sm);animation:up .25s ease both}
-.up.err{background:#ffe0dc}
+/* ===== BAR LIST ===== */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.lbl{padding:5px 10px;background:var(--fg);color:var(--cd);border:2px solid var(--ln);font:700 12px "JetBrains Mono",monospace;text-transform:uppercase}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== UPLOAD CARD ===== */
+.up{
+  --p:0;
+  display:flex;gap:12px;margin-bottom:14px;padding:12px;
+  background:var(--cd);border:var(--bd);box-shadow:var(--sh-sm);
+  animation:slideUp .3s var(--ease) both;
+  transform-origin:50% 100%;
+  transform:
+    rotateX(calc(var(--p) * 45deg))
+    translateY(calc(var(--p) * -10px))
+    scale(calc(1 - var(--p) * .06));
+  opacity:calc(1 - var(--p) * .4);
+  transition:transform .14s linear,box-shadow .35s var(--ease),opacity .14s linear;
+  will-change:transform,opacity;
+}
+.up:hover{opacity:1;box-shadow:5px 5px 0 var(--ln);transform:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .2s linear}
+.up.err{background:var(--er);color:#fff;border-color:var(--ln)}
+.up.err .th{background:#fff;color:var(--er)}
+.up.err .nm{color:#fff}
+.up.err .mt.er{color:#fff}
+.up.err .url,.up.err .mt{color:#fff}
 .up.gone{opacity:.6}
-.th{width:56px;height:56px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--yl);color:#000;border:2.5px solid var(--ln)}
+.th{width:56px;height:56px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--ac);color:#fff;border:2.5px solid var(--ln);box-shadow:var(--sh-sm)}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
-.th .ic{width:26px;height:26px}
-.up.ok .th{background:var(--ok)}
-.up.err .th{background:var(--er);color:#fff}
+.th svg.ico{width:26px;height:26px}
+.up.ok .th{background:var(--ok);color:#06230f}
 .inf{flex:1;min-width:0}
-.nm{font:700 13px 'JetBrains Mono',monospace;word-break:break-all;line-height:1.35}
-.mt{margin-top:3px;font:600 11.5px 'JetBrains Mono',monospace;color:var(--mut)}
-.mt.er{color:#c4001a;font-weight:700}
-.pg{height:16px;margin:8px 0 2px;overflow:hidden;background:#fff;border:var(--bd)}
+.nm{font:700 13px "JetBrains Mono",monospace;word-break:break-all;line-height:1.35;text-transform:uppercase}
+.mt{margin-top:3px;font:600 11.5px "JetBrains Mono",monospace;color:var(--mut)}
+.mt.er{color:var(--er);font-weight:700}
+.pg{height:16px;margin:8px 0 2px;overflow:hidden;background:var(--in);border:var(--bd);box-shadow:var(--sh-sm)}
 .pg i{display:block;height:100%;width:0;background:var(--ac);transition:width .12s steps(4)}
 .pg.pr i{background:repeating-linear-gradient(135deg,var(--ac) 0 8px,var(--yl) 8px 16px);background-size:28px 100%;animation:stripe .6s linear infinite}
-.url{margin-top:6px;padding:6px 8px;background:var(--bg);border:2px solid var(--ln);font:600 11.5px 'JetBrains Mono',monospace;word-break:break-all}
+.url{margin-top:6px;padding:6px 8px;background:var(--bg);border:2px solid var(--ln);font:600 11.5px "JetBrains Mono",monospace;word-break:break-all}
 .pv{display:block;max-width:100%;max-height:260px;margin-top:8px;background:#000;border:var(--bd);box-shadow:var(--sh-sm)}
 audio.pv{width:100%;height:40px;background:var(--yl)}
-.cd{display:flex;align-items:center;gap:6px;margin-top:6px;font:700 12px 'JetBrains Mono',monospace;color:var(--ac)}
-.cd.perm{color:#00802f}
+.cd{display:flex;align-items:center;gap:6px;margin-top:6px;font:700 12px "JetBrains Mono",monospace;color:var(--ac)}
+.cd.perm{color:#06230f}
 .cd.gone{color:var(--er)}
-.cd .ic{width:14px;height:14px}
+.cd svg.ico{width:14px;height:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.empty{padding:22px 12px;text-align:center;border:2px dashed var(--ln);font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:90%;padding:10px 16px;background:var(--yl);color:#000;border:var(--bd);box-shadow:var(--sh-sm);font:700 12.5px 'JetBrains Mono',monospace;text-transform:uppercase;animation:up .2s ease both;z-index:20}
-.note{margin-top:18px;text-align:center;font:600 11px 'JetBrains Mono',monospace;color:var(--mut)}
-@media(max-width:400px){.box{padding:15px}.up{flex-direction:column}.th{width:100%;height:64px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.empty{padding:22px 12px;text-align:center;border:2px dashed var(--ln);font:700 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mut)}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  max-width:90%;padding:10px 16px;background:var(--ac);color:#fff;
+  border:var(--bd);box-shadow:var(--sh);font:700 12.5px "JetBrains Mono",monospace;
+  text-transform:uppercase;animation:slideUp .2s var(--ease) both;z-index:20;
+}
+
+/* ===== NOTE & FOOTER ===== */
+.note{margin-top:18px;text-align:center;font:600 11px "JetBrains Mono",monospace;color:var(--mut)}
+.ft{
+  text-align:center;color:var(--fg);font:700 12px "JetBrains Mono",monospace;text-transform:uppercase;
+  margin-top:26px;padding:11px;border:var(--bd);background:var(--cd);box-shadow:var(--sh-sm);
+}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0ms);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:420px){
+  .pn{padding:16px}
+  .hero h1{font-size:20px}
+  .up{flex-direction:column}
+  .th{width:100%;height:64px}
+  .bar{flex-direction:column;align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -105,42 +301,56 @@ audio.pv{width:100%;height:40px;background:var(--yl)}
   <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
 </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="vf" viewBox="0 0 24 24"><polygon points="12.00,1.00 14.36,3.21 17.50,2.47 18.43,5.57 21.53,6.50 20.79,9.64 23.00,12.00 20.79,14.36 21.53,17.50 18.43,18.43 17.50,21.53 14.36,20.79 12.00,23.00 9.64,20.79 6.50,21.53 5.57,18.43 2.47,17.50 3.21,14.36 1.00,12.00 3.21,9.64 2.47,6.50 5.57,5.57 6.50,2.47 9.64,3.21"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/></symbol></svg>
 
-<div class="box">
-  <div class="brand-top">
-    <div class="brand-left">
-      <div class="avatar"><img src="https://clooud.my.id/uploder/uploads/vpuzUn.jpg" alt="IqbalDev" onerror="this.remove()">IQ</div>
-      <div class="brand-name">IqbalDev
-        <svg class="vf" viewBox="0 0 24 24" role="img" aria-label="Akun terverifikasi"><title>Terverifikasi</title><polygon points="12.00,1.00 14.36,3.21 17.50,2.47 18.43,5.57 21.53,6.50 20.79,9.64 23.00,12.00 20.79,14.36 21.53,17.50 18.43,18.43 17.50,21.53 14.36,20.79 12.00,23.00 9.64,20.79 6.50,21.53 5.57,18.43 2.47,17.50 3.21,14.36 1.00,12.00 3.21,9.64 2.47,6.50 5.57,5.57 6.50,2.47 9.64,3.21"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+<main>
+  <header class="top">
+    <a class="brand" href="#"><span class="dot"></span><span class="brand-text">IqbalDev</span></a>
+    <span class="st"><i></i><span>Online</span></span>
+    <button class="ghost" id="theme" aria-label="Ganti Tema"><i data-lucide="sun"></i></button>
+  </header>
+
+  <section class="pn rv">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="avatar-box"><img src="https://clooud.my.id/uploder/uploads/vpuzUn.jpg" alt="IqbalDev" onerror="this.remove()"></div>
+        <div>
+          <h1>Iqbal Uploader<span class="vf-wrap"><svg class="vf" role="img" aria-label="Akun terverifikasi"><title>Terverifikasi</title><use href="#vf"/></svg><span class="spark"></span><span class="spark b"></span></span></h1>
+          <p>Upload foto, video, audio. Dapat link.</p>
+        </div>
+      </div>
+      <span class="tag-pill"><svg class="ico"><use href="#i-zap"/></svg>Fast</span>
+    </div>
+  </section>
+
+  <section class="pn rv">
+    <div class="sec-line"><span class="sec">Unggah File</span><span class="line"></span></div>
+    <label class="dz" id="dz" for="fi" tabindex="0" role="button">
+      <span class="big"><svg class="ico"><use href="#i-up"/></svg></span>
+      <b>Tarik file ke sini</b>
+      <span>· Foto · Video · Audio · maks 100 MB per file</span>
+      <span class="btn-main">Pilih File</span>
+    </label>
+    <input type="file" id="fi" multiple accept="image/*,video/*,audio/*" hidden>
+  </section>
+
+  <div class="sec-line rv"><span class="sec">Daftar Berkas</span><span class="line"></span></div>
+  <section class="pn rv">
+    <div class="bar">
+      <span class="lbl" id="cnt">Berkas (0)</span>
+      <div class="tools">
+        <button class="sm" id="cpall" type="button"><svg class="ico"><use href="#i-copy"/></svg>Salin semua link</button>
+        <button class="sm dg" id="clr" type="button">Bersihkan</button>
       </div>
     </div>
-    <div class="online-badge"><div class="dot"></div> Online</div>
-  </div>
+    <div id="list" aria-live="polite"></div>
+    <p class="note">Riwayat link tersimpan di browser ini. File kedaluwarsa terhapus otomatis oleh server.</p>
+  </section>
 
-  <div class="header">
-    <h1>Iqbal Uploader</h1>
-    <div class="sub">Upload foto, video, audio. Dapat link.</div>
-  </div>
-
-  <label class="dz" id="dz" for="fi" tabindex="0" role="button">
-    <span class="big"><svg class="ic"><use href="#i-up"/></svg></span>
-    <b>Tarik file ke sini</b>
-    <span>· Foto · Video · Audio · maks 100 MB per file</span>
-    <span class="btn">Pilih File</span>
-  </label>
-  <input type="file" id="fi" multiple accept="image/*,video/*,audio/*" hidden>
-
-  <div class="bar">
-    <span class="lbl" id="cnt">Berkas (0)</span>
-    <div class="tools">
-      <button class="sm" id="cpall" type="button"><svg class="ic"><use href="#i-copy"/></svg>Salin semua link</button>
-      <button class="sm dg" id="clr" type="button">Bersihkan</button>
-    </div>
-  </div>
-  <div id="list" aria-live="polite"></div>
-  <p class="note">Riwayat link tersimpan di browser ini. File kedaluwarsa terhapus otomatis oleh server.</p>
-</div>
+  <footer class="ft rv">Iqbal — IqbalDev © 2026</footer>
+</main>
 
 <script>
 /*PURE_START*/
@@ -175,9 +385,35 @@ function parseResp(text,status){
 
 const $=id=>document.getElementById(id);
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const svg=n=>{const s=h('span');s.style.display='contents';s.innerHTML='<svg class="ic"><use href="#i-'+n+'"/></svg>';return s};
+const svg=n=>{const s=h('span');s.style.display='contents';s.innerHTML='<svg class="ico"><use href="#i-'+n+'"/></svg>';return s};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let items=[],nid=0,busy=false,tT=0,clrT=0;
+
+/* ===== THEME ===== */
+const ICN={
+  'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+  'moon':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>'
+};
+document.querySelectorAll('i[data-lucide]').forEach(el=>{
+  const t=document.createElement('template');
+  t.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'+(ICN[el.dataset.lucide]||'')+'</svg>';
+  const s=t.content.firstChild;
+  s.setAttribute('class','ico');
+  el.replaceWith(s);
+});
+const btn=document.getElementById('theme');
+const setTheme=d=>{
+  document.documentElement.classList.toggle('d',d);
+  const m=document.querySelector('meta[name=theme-color]');
+  if(m)m.content=d?'#0c0f16':'#f0f2f7';
+  btn.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico">'+(d?ICN.moon:ICN.sun)+'</svg>';
+};
+btn.onclick=()=>{
+  const d=!document.documentElement.classList.contains('d');
+  setTheme(d);
+  try{localStorage.setItem('iu-theme',d?'d':'l')}catch{}
+};
+try{if(localStorage.getItem('iu-theme')==='d')setTheme(true)}catch{}
 
 function toast(m){let t=document.querySelector('.toast');if(!t){t=h('div','toast');t.setAttribute('role','status');document.body.append(t)}t.textContent=m;clearTimeout(tT);tT=setTimeout(()=>t.remove(),2400)}
 function persist(){LS.set('iu-h',items.filter(i=>i.state==='ok').slice(0,40).map(i=>i.res))}
@@ -235,12 +471,13 @@ function tick(it){
   if(left<=0){it.cd=null;paint(it);return}
   it.cd.textContent=(it.res.autoDelete?'Terhapus otomatis dalam ':'Kedaluwarsa dalam ')+dur(left);
 }
-function paint(it){const n=card(it);if(it.el&&it.el.parentNode)it.el.replaceWith(n);it.el=n}
+function paint(it){const n=card(it);if(it.el&&it.el.parentNode)it.el.replaceWith(n);it.el=n;if(window.__refreshTilt)window.__refreshTilt()}
 function render(){
   const L=$('list');L.textContent='';
   if(!items.length){L.append(h('div','empty','Belum ada berkas. Pilih atau tarik file di atas.'))}
   items.forEach(it=>{const n=card(it);it.el=n;L.append(n)});
   count();
+  if(window.__refreshTilt)window.__refreshTilt();
 }
 function count(){const act=items.filter(i=>i.state==='wait'||i.state==='up'||i.state==='proc').length;$('cnt').textContent='Berkas ('+items.filter(i=>i.state!=='cancel').length+')'+(act?' · '+act+' aktif':'')}
 
@@ -324,6 +561,42 @@ window.addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardDa
 window.addEventListener('dragover',e=>e.preventDefault());
 window.addEventListener('drop',e=>{if(!dz.contains(e.target))e.preventDefault()});
 setInterval(()=>items.forEach(tick),1000);
+
+/* ===== REVEAL ===== */
+(()=>{
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      const el=en.target;
+      if(en.isIntersecting) el.classList.add('in');
+      else el.classList.remove('in');
+    });
+  },{threshold:.1,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+
+/* ===== TILT SCROLL ===== */
+(()=>{
+  let cards=[],ticking=false;
+  const refresh=()=>{cards=[...document.querySelectorAll('.up, .pn')]};
+  const upd=()=>{
+    ticking=false;
+    const vh=window.innerHeight;
+    const start=vh*0.9, end=vh*0.1;
+    cards.forEach(c=>{
+      const r=c.getBoundingClientRect();
+      const cy=r.top + r.height/2;
+      let p=(start-cy)/(start-end);
+      p=Math.max(0,Math.min(1,p));
+      p=p*p*0.7;
+      c.style.setProperty('--p',p.toFixed(3));
+    });
+  };
+  const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(upd)};
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  window.__refreshTilt=()=>{refresh();upd()};
+  refresh();upd();
+})();
 
 /* ---- mulai: muat riwayat ---- */
 items=LS.get('iu-h',[]).filter(x=>x&&httpUrl(x.url)).map(fromRes);
